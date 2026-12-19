@@ -1,0 +1,430 @@
+{
+ ".git/COMMIT_EDITMSG": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/HEAD": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/config": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/description": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/hooks/applypatch-msg.sample": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/hooks/commit-msg.sample": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/hooks/fsmonitor-watchman.sample": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/hooks/post-update.sample": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/hooks/pre-applypatch.sample": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/hooks/pre-commit.sample": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/hooks/pre-merge-commit.sample": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/hooks/pre-push.sample": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/hooks/pre-rebase.sample": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/hooks/pre-receive.sample": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/hooks/prepare-commit-msg.sample": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/hooks/push-to-checkout.sample": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/hooks/sendemail-validate.sample": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/hooks/update.sample": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/index": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/info/exclude": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/logs/HEAD": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/logs/refs/heads/main": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/03/6a1993f4c60373a4ba90eaf5a12a63052ea444": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/03/8954f00331b2745df50955a6b5d5dbdf061342": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/0a/ca73b6be67564dbaf7a28a3e19b0a3df8af759": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/0e/65bef66310e6bda8dd3a5f31b8c04b10f150ae": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/18/a7b3309399d4a15dd771d906655fa16419d8ea": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/1c/17668587658370be5334b1875616ad7a2f6bb0": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/21/85ab88fad0e5aa76a7404d8befdd9ffc08232e": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/22/386be0c638c59fb0a1b1864f279b3e88f85863": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/26/3652f7bbdab5bdb7478da882a76ef51048594f": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/28/309c46d1d054c1aa0c7f6930c7323ca51f5275": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/2d/e124dfa30f4c17cd7a6883c54761d5246f0a76": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/3d/748db135af43e603124bd1ededde5fc38880d7": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/58/38a32272db86113c55ceaa756c182df4e355db": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/5d/056b3638c960c96b745829bbe020cf7bcdbd71": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/5d/19ea478ff697cf207cf41869895f3519a2e9ac": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/60/e91f2b9411817169e818a2221933fb37c7a3ef": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/62/6f35384b4f5cc653d15f31ef6a32979a182f77": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/63/e452f75d7f748ab83b659964e10516f003b421": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/65/3b92707fb9cf4b3894de2e0070051a2693ec05": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/67/70c9e8b3dfaf11bab11120fdb40ccabc9a4640": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/76/1d90ca95f58d55c13791c1368e87591c10c3cb": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/76/34048b82e2eb6e77987812939f215dd9f7d186": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/79/17e40b65877dd67b14757c95297501abd47cdd": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/80/9a7b4f0610f613fc4b1dd16c0c73eb79dc3c5c": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/85/71572254c43bbc5021e26d1d5914534fd767e3": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/89/65dc3eee7ed520b1c45aff2c41f4dd15dceab7": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/90/137ef5aea271579058b5b9c927e7bf605f8b12": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/96/248ad6cff17f40ef8ab3ce25c15044222c6341": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/96/2b9732735127869c62898556a787242ac29dc3": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/98/9271dc0e25662524565ad6a00fb502e74320fc": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/a3/04d340c0807d39bdb4e5e937224980e6fb6fa9": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/a3/61237d0de18285287b0597cfbfc5199585e039": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/a7/528843fb7d29e89b432a9dec724a711197ca49": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/a7/ecd199534340be3fa84e7449bd42e8fc2cfe45": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/ae/5cc98852de962f96c2325087b650c66c4667f3": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/b7/f7bb79556eac59ddda695a601bc7c430cc017d": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/bc/3c51c7dc3ea5dc63a2a947abfac862858f744c": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/be/8031e122da1cd039c5eab1f4c625fe8582e49e": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/c3/24c11dbc0746ed29a4e30a712d084b0c72a329": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/c4/44ac7fbbd5cea69c63eba90037fb684cf58697": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/cc/0839e6045270823405b8a630c2df15db62a34a": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/ce/109cd48f1c4417d002a320b89669cb1846c95a": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/ce/eefacb669656658c769b6e61fc5b50cf2b450e": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/d4/1f48fb1fe087f8986a7db326b86efc99de44b1": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/de/a838e786d3d28221737d9031f7c449b25c3b39": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/e5/5b2b1750aa1e05e8ac9af99331b992b491b8eb": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/e6/9de29bb2d1d6434b8b29ae775ad8c2e48c5391": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/ea/21273d8f93e9851ac033e3db6ecfef99b2c363": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/f0/8ab49399795bbe6a3fb96cecbe2798fca4c85a": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/f7/ad3079571d00ffcd0b178584383e4cf7874184": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/f9/54492d703ca6907b3375b56f6e4b655ec89db4": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/objects/fa/e184a1669d3790e84eb9637849551845e0a5b4": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ ".git/refs/heads/main": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ "README.md": {
+  "disposition": "included",
+  "sha256": "77252f07fbf17363a7602939266c61fd020c3f3114ecbd39ac99ca3b28e0bcd7"
+ },
+ "assets/image.png": {
+  "disposition": "ext_not_included",
+  "sha256": null
+ },
+ "bad/broken_export.json": {
+  "disposition": "included",
+  "sha256": "ec6573771864eb3b0892634c6818b599dea4c6e0110aebd4069b27781a7c9bfe"
+ },
+ "chatgpt/conversations.json": {
+  "disposition": "included",
+  "sha256": "240dddcb5fb58af3c7b2afa7b90cd914b5c0e54c341021b845b7bd9e58b609a7"
+ },
+ "claude/export/conversations.json": {
+  "disposition": "included",
+  "sha256": "50044157f52fa622ab18cca79f55fd6f9a6f52a9bb92ce9082cc94a964545edd"
+ },
+ "dup/plain_labeled_copy.txt": {
+  "disposition": "included",
+  "sha256": "fc6947348954388a9d50791d50fba62d41011b91631d998331fa7c265f4e6051"
+ },
+ "empty.txt": {
+  "disposition": "empty",
+  "sha256": null
+ },
+ "enc/latin1.txt": {
+  "disposition": "included",
+  "sha256": "e6e3f5b2cae9f71c924cec8eb22560608c0746f4f65d1fa8ec62bd2113bc57d6"
+ },
+ "enc/utf16.txt": {
+  "disposition": "included",
+  "sha256": "e77bd9caa302f7c60c1571edb4dd0cf4b669e7637ba989aae1349d105709b99e"
+ },
+ "forensic_output/config/prompt.md": {
+  "disposition": "excluded_workdir",
+  "sha256": null
+ },
+ "forensic_output/config/sources.json": {
+  "disposition": "excluded_workdir",
+  "sha256": null
+ },
+ "forensic_output/config/taxonomy.json": {
+  "disposition": "excluded_workdir",
+  "sha256": null
+ },
+ "forensic_output/forensic.db": {
+  "disposition": "excluded_workdir",
+  "sha256": null
+ },
+ "forensic_output/forensic.db-shm": {
+  "disposition": "excluded_workdir",
+  "sha256": null
+ },
+ "forensic_output/forensic.db-wal": {
+  "disposition": "excluded_workdir",
+  "sha256": null
+ },
+ "forensic_output/receipts/run_0001/chain.jsonl": {
+  "disposition": "excluded_workdir",
+  "sha256": null
+ },
+ "html/chat.html": {
+  "disposition": "included",
+  "sha256": "c6aa635beca6f6c71043ca0899131e44b5fd88b2f1f1a264e905889853414bc3"
+ },
+ "html/plain.html": {
+  "disposition": "included",
+  "sha256": "5f286fb244c212abd8aa345a051603adaf4dded8bd891a147f4dc9339e7da005"
+ },
+ "json_in_txt/export.txt": {
+  "disposition": "included",
+  "sha256": "a4d2c99643b017c57875f8b40706441749851d0b4d3ef6c70ed10921110d2c55"
+ },
+ "jsonl/convs.ndjson": {
+  "disposition": "included",
+  "sha256": "e3c4f99c056aba0761314c651b10b8719583b441f1d23137d30ec0389fe61d66"
+ },
+ "jsonl/turns.jsonl": {
+  "disposition": "included",
+  "sha256": "1be6e81903913bfd23f19a0fe2915bdd2d74b62d84f32226a5991becd4d497ee"
+ },
+ "legacy/dict_messages.json": {
+  "disposition": "included",
+  "sha256": "407707a32dec7cb9379a27a9970be15a679883e23b1c43991a997ac07c0ce0a6"
+ },
+ "legacy/flat.json": {
+  "disposition": "included",
+  "sha256": "44800eca471800645eb122ff57e078c279468d13beab903181b604b46bc662bd"
+ },
+ "link_file.txt": {
+  "disposition": "included",
+  "sha256": "fc6947348954388a9d50791d50fba62d41011b91631d998331fa7c265f4e6051"
+ },
+ "long/long_chat.md": {
+  "disposition": "included",
+  "sha256": "229f155e7821bea424457ad5a22e1669069473b169b9d23162aa07c5340a00a1"
+ },
+ "md/deeply/nested/a/b/c/d/chat_marked.md": {
+  "disposition": "included",
+  "sha256": "522f6a15c7d43b80e21b09756b847566c8be55bdfd039d788df6eecbf76dbabb"
+ },
+ "md/variants.md": {
+  "disposition": "included",
+  "sha256": "232a8acbb24ad132a2a351661402f973606bcdf7e53226e8e1650d2aaee1492a"
+ },
+ "node_modules/pkg/index.json": {
+  "disposition": "excluded_dir",
+  "sha256": null
+ },
+ "notes/todo.txt": {
+  "disposition": "included",
+  "sha256": "7cd7f8218ee35750963e819a6caa05dc9d5824416e82f7d16ed4c6313b50cad7"
+ },
+ "odd/lines.json": {
+  "disposition": "included",
+  "sha256": "f2e4cb23594c80cc2bff6e30531a525d23db3ec743e50ed2962d70d2eae8db62"
+ },
+ "short/tiny.txt": {
+  "disposition": "included",
+  "sha256": "006a5168e748a33e4496a7d7c8e255cbd2e59986052992177994a879d89540a8"
+ },
+ "txt/plain_labeled.txt": {
+  "disposition": "included",
+  "sha256": "fc6947348954388a9d50791d50fba62d41011b91631d998331fa7c265f4e6051"
+ }
+}

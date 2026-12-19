@@ -1,0 +1,70 @@
+{
+  "baseline_exit": 0,
+  "mutations": [
+    {
+      "mutation": "quote verifier accepts everything",
+      "detected": true,
+      "by": "checks 5.04, 6.02, 6.03, 6.04"
+    },
+    {
+      "mutation": "chunks carry no overlap",
+      "detected": true,
+      "by": "plan receipt: overlap_is_exactly_the_preceding_turns"
+    },
+    {
+      "mutation": "carried state is not sent to the next chunk",
+      "detected": true,
+      "by": "extract receipt: state_fed_forward_to_every_later_chunk"
+    },
+    {
+      "mutation": "backoff is constant instead of exponential",
+      "detected": true,
+      "by": "checks 5.05"
+    },
+    {
+      "mutation": "log identity includes the file path",
+      "detected": true,
+      "by": "checks 2.01, 2.03, 2.04, 2.05, 2.08, 2.09, 2.14, 2.15"
+    },
+    {
+      "mutation": "scandir traversal does not recurse",
+      "detected": true,
+      "by": "intake receipt: traversals_agree_on_files"
+    },
+    {
+      "mutation": "any cited finding is reported DOCUMENTED",
+      "detected": true,
+      "by": "cite receipt: every_finding_status_follows_the_registry_rule"
+    },
+    {
+      "mutation": "report bodies carry a timestamp",
+      "detected": true,
+      "by": "aggregate receipt: reports_rerender_identically"
+    },
+    {
+      "mutation": "curly quotes are not normalized",
+      "detected": true,
+      "by": "checks 6.01, 6.06"
+    },
+    {
+      "mutation": "prompt text excluded from the pipeline hash",
+      "detected": true,
+      "by": "checks 3.01, 8.04"
+    },
+    {
+      "mutation": "work directory is ingested as input",
+      "detected": true,
+      "by": "intake receipt: workdir_not_ingested"
+    },
+    {
+      "mutation": "role check on cited turns removed",
+      "detected": true,
+      "by": "checks 6.05"
+    },
+    {
+      "mutation": "unknown source IDs kept as citations",
+      "detected": true,
+      "by": "cite receipt: findings_reference_only_registry_ids"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "run_id": 1,
+  "stage_no": 5,
+  "stage": "extract",
+  "ts": "2026-12-16T12:01:13+00:00",
+  "ok": true,
+  "invariants": [
+    {
+      "name": "every_selected_log_resolved",
+      "ok": true,
+      "detail": "selected 19: {'done': 19}"
+    },
+    {
+      "name": "chunk_accounting_closes",
+      "ok": true,
+      "detail": "planned 26: {'done': 26}"
+    },
+    {
+      "name": "failed_chunks_carry_errors",
+      "ok": true,
+      "detail": "0 failed chunks"
+    },
+    {
+      "name": "state_fed_forward_to_every_later_chunk",
+      "ok": true,
+      "detail": "expected 7, delivered 7"
+    },
+    {
+      "name": "birdseye_input_contains_no_raw_turns",
+      "ok": true,
+      "detail": "11 bird's-eye calls"
+    },
+    {
+      "name": "no_done_chunk_ended_on_truncation_or_refusal",
+      "ok": true,
+      "detail": "final stop reasons of done chunks: {'end_turn': 26}; halvings=0 continuation rounds=1"
+    }
+  ],
+  "payload": {
+    "logs_selected": 19,
+    "log_status": {
+      "done": 19
+    },
+    "chunk_status": {
+      "done": 26
+    },
+    "model_calls": 38,
+    "transient_retries": 0,
+    "backoff_sleeps_s": [],
+    "truncation_halvings": 0,
+    "continuation_rounds": 1,
+    "input_tokens": 17488,
+    "output_tokens": 3800,
+    "requote_calls": 0,
+    "continuation_stalled": 0,
+    "final_stop_reasons": {
+      "end_turn": 26
+    },
+    "failures": [],
+    "backend": "mock",
+    "model": "mock-extractor-1"
+  },
+  "prev": "4074dd9e2521405da5a8c7539d55dff249e32b84ee8e9406363cb23b69993284",
+  "receipt_sha256": "6465ffaa2e41748f7d1c112f259788a82074fea9410a56e33411ca796b023168"
+}

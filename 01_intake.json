@@ -1,0 +1,100 @@
+{
+  "run_id": 1,
+  "stage_no": 1,
+  "stage": "intake",
+  "ts": "2026-12-16T12:01:13+00:00",
+  "ok": true,
+  "invariants": [
+    {
+      "name": "traversals_agree_on_files",
+      "ok": true,
+      "detail": "os.walk=107 scandir=107"
+    },
+    {
+      "name": "traversals_agree_on_directories",
+      "ok": true,
+      "detail": "os.walk=88 scandir=88"
+    },
+    {
+      "name": "traversals_agree_on_symlinked_dirs",
+      "ok": true,
+      "detail": "1 symlinked dirs not followed"
+    },
+    {
+      "name": "git_tracked_files_all_found",
+      "ok": true,
+      "detail": "25 tracked paths present on disk, 0 missing from walk"
+    },
+    {
+      "name": "no_traversal_errors",
+      "ok": true,
+      "detail": "walk=[] scandir=[]"
+    },
+    {
+      "name": "every_path_has_one_disposition",
+      "ok": true,
+      "detail": "107 paths, dispositions {'excluded_dir': 76, 'included': 22, 'ext_not_included': 1, 'empty': 1, 'excluded_workdir': 7}"
+    },
+    {
+      "name": "every_included_file_hashed",
+      "ok": true,
+      "detail": "22 hashed"
+    },
+    {
+      "name": "workdir_not_ingested",
+      "ok": true,
+      "detail": "workdir inside repo: forensic_output"
+    },
+    {
+      "name": "manifest_written",
+      "ok": true,
+      "detail": "01_intake_manifest.json"
+    }
+  ],
+  "payload": {
+    "root": "/tmp/fx_selftest_xaltp3xg/repo_main",
+    "repo": {
+      "source": "/tmp/fx_selftest_xaltp3xg/repo_main",
+      "cloned": false,
+      "pulled": false,
+      "git_head": "c444ac7fbbd5cea69c63eba90037fb684cf58697",
+      "git_toplevel": "/tmp/fx_selftest_xaltp3xg/repo_main",
+      "shallow": false
+    },
+    "paths_total": 107,
+    "paths_sha256": "012e3c9a795c5655db8ca38ef6eea18a6acd9826c460bae490625785ef997c6a",
+    "included_sha256": "2dacdf0073cd4c2d7924230018c62bae2df0d8350f2b960735bed522e232b061",
+    "directories_visited": 88,
+    "symlinked_dirs_not_followed": [
+      "link_dir"
+    ],
+    "max_depth": 7,
+    "depth_histogram": {
+      "0": 3,
+      "1": 27,
+      "2": 21,
+      "3": 54,
+      "4": 1,
+      "7": 1
+    },
+    "dispositions": {
+      "excluded_dir": 76,
+      "included": 22,
+      "ext_not_included": 1,
+      "empty": 1,
+      "excluded_workdir": 7
+    },
+    "included_by_extension": {
+      ".md": 4,
+      ".json": 6,
+      ".txt": 8,
+      ".html": 2,
+      ".ndjson": 1,
+      ".jsonl": 1
+    },
+    "unique_content_hashes": 20,
+    "manifest": "01_intake_manifest.json"
+  },
+  "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+  "receipt_sha256": "19c50fa94ac15c1fb1a9861dc86be41a727a71e1bfe9860124167a3eae5353cf"
+}

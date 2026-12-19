@@ -1,0 +1,59 @@
+{
+  "run_id": 1,
+  "stage_no": 6,
+  "stage": "verify",
+  "ts": "2026-12-16T12:01:13+00:00",
+  "ok": true,
+  "invariants": [
+    {
+      "name": "every_proposed_finding_has_one_outcome",
+      "ok": true,
+      "detail": "proposed 54 = exact 54 + near 0 + retry_exact 0 + retry_near 0 + rejected 0 + duplicate 0"
+    },
+    {
+      "name": "hyperbole_notes_conserved",
+      "ok": true,
+      "detail": "proposed 1 = verified 1 + rejected 0"
+    },
+    {
+      "name": "stored_verifications_match_stats",
+      "ok": true,
+      "detail": "stored {'exact': 54}"
+    },
+    {
+      "name": "rejected_findings_recorded_not_reported",
+      "ok": true,
+      "detail": "rejects by reason: {}"
+    },
+    {
+      "name": "every_stored_quote_re_verifies_independently",
+      "ok": true,
+      "detail": "54 stored findings re-checked against raw turn text, 0 failures"
+    }
+  ],
+  "payload": {
+    "chunk_totals": {
+      "calls": 27,
+      "duplicate": 0,
+      "exact": 54,
+      "flags_dropped": 0,
+      "hyper_proposed": 1,
+      "hyper_rejected": 0,
+      "hyper_verified": 1,
+      "near": 0,
+      "proposals": 11,
+      "proposed": 54,
+      "rejected": 0,
+      "retry_exact": 0,
+      "retry_near": 0,
+      "rounds": 27,
+      "unknown_sources_dropped": 0
+    },
+    "stored_by_verification": {
+      "exact": 54
+    },
+    "rejected_by_reason": {}
+  },
+  "prev": "6465ffaa2e41748f7d1c112f259788a82074fea9410a56e33411ca796b023168",
+  "receipt_sha256": "e19df66efd9cb639fedb63731feb6cbd7d24774d4caf90b6b7dc3bde05a9cde4"
+}

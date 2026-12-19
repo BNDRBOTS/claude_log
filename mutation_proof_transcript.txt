@@ -1,0 +1,16 @@
+MUTATION PROOF (each row: one deliberate defect injected into a copy of forensic_extractor.py, then the full self-test run)
+  baseline (no defect): exit 0, failed checks none
+  DETECTED  quote verifier accepts everything                    checks 5.04, 6.02, 6.03, 6.04
+  DETECTED  chunks carry no overlap                              plan receipt: overlap_is_exactly_the_preceding_turns
+  DETECTED  carried state is not sent to the next chunk          extract receipt: state_fed_forward_to_every_later_chunk
+  DETECTED  backoff is constant instead of exponential           checks 5.05
+  DETECTED  log identity includes the file path                  checks 2.01, 2.03, 2.04, 2.05, 2.08, 2.09, 2.14, 2.15
+  DETECTED  scandir traversal does not recurse                   intake receipt: traversals_agree_on_files
+  DETECTED  any cited finding is reported DOCUMENTED             cite receipt: every_finding_status_follows_the_registry_rule
+  DETECTED  report bodies carry a timestamp                      aggregate receipt: reports_rerender_identically
+  DETECTED  curly quotes are not normalized                      checks 6.01, 6.06
+  DETECTED  prompt text excluded from the pipeline hash          checks 3.01, 8.04
+  DETECTED  work directory is ingested as input                  intake receipt: workdir_not_ingested
+  DETECTED  role check on cited turns removed                    checks 6.05
+  DETECTED  unknown source IDs kept as citations                 cite receipt: findings_reference_only_registry_ids
+baseline clean: True | defects injected: 13 | detected: 13

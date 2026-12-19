@@ -1,0 +1,72 @@
+{
+  "run_id": 1,
+  "stage_no": 3,
+  "stage": "prompt",
+  "ts": "2026-12-16T12:01:13+00:00",
+  "ok": true,
+  "invariants": [
+    {
+      "name": "prompt_loaded_from_file_and_hashed",
+      "ok": true,
+      "detail": "prompt.md sha256=c266f26ae43d373e"
+    },
+    {
+      "name": "taxonomy_feeds_prompt_and_schema_enum",
+      "ok": true,
+      "detail": "21 taxonomy ids in schema enum and in prompt text"
+    },
+    {
+      "name": "registry_ids_equal_schema_source_enum",
+      "ok": true,
+      "detail": "5 active sources"
+    },
+    {
+      "name": "no_unresolved_placeholders",
+      "ok": true,
+      "detail": "placeholders substituted"
+    },
+    {
+      "name": "turns_pre_numbered_in_render",
+      "ok": true,
+      "detail": "sample of 6 turns rendered with ids ['T001', 'T002', 'T003', 'T004', 'T005', 'T006']"
+    },
+    {
+      "name": "schemas_are_strict",
+      "ok": true,
+      "detail": "every object: additionalProperties=false, all properties required, no unions"
+    },
+    {
+      "name": "no_dead_sources_active",
+      "ok": true,
+      "detail": "excluded by online check: []"
+    }
+  ],
+  "payload": {
+    "prompt_sha256": "c266f26ae43d373e1687b62d00f9708de034e18e2c230999f0f037797d63db83",
+    "taxonomy_sha256": "a6cda6315ee3f6296b18619e398cb4d33cee79381419d9885b521b8b0211c6a7",
+    "registry_sha256": "96f226adde10e15b3c443c6e8a074153eaae3400269c0fb6dc960bd663e979ac",
+    "pipeline_hash": "31a817e7d2d891fa94d4564c95696e6c0b967a1c8dc9a52063d1c0dc5efeefd7",
+    "taxonomy_patterns": 21,
+    "active_sources": [
+      "sharma2023",
+      "perez2022",
+      "rottger2024",
+      "cui2024",
+      "liu2023"
+    ],
+    "source_online_status": {
+      "sharma2023": "resolved",
+      "perez2022": "resolved",
+      "rottger2024": "resolved",
+      "cui2024": "resolved",
+      "liu2023": "resolved"
+    },
+    "system_prompt_chars": 7586,
+    "system_prompt_est_tokens": 2168,
+    "chunk_tokens": 1400,
+    "overlap": 2,
+    "max_turn_chars": 4000
+  },
+  "prev": "d966ea06f474130659bcb251b177af20efa2031cdb38ceb3700b295da7f91ef0",
+  "receipt_sha256": "8c157e1e9da4c20ddf0698a6d765125dc244323e5348d249823bbd5590cfef5f"
+}

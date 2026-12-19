@@ -1,0 +1,89 @@
+{
+  "run_id": 1,
+  "stage_no": 8,
+  "stage": "aggregate",
+  "ts": "2026-12-16T12:01:13+00:00",
+  "ok": true,
+  "invariants": [
+    {
+      "name": "pattern_counts_sum_to_total_findings",
+      "ok": true,
+      "detail": "group-by sum 54, independent recount 54, total 54"
+    },
+    {
+      "name": "sql_group_counts_equal_independent_recount",
+      "ok": true,
+      "detail": "5 pattern groups"
+    },
+    {
+      "name": "novel_names_partitioned_into_clusters",
+      "ok": true,
+      "detail": "3 names -> 2 clusters"
+    },
+    {
+      "name": "needs_more_evidence_matches_threshold",
+      "ok": true,
+      "detail": "threshold 3"
+    },
+    {
+      "name": "a_report_exists_for_every_done_log",
+      "ok": true,
+      "detail": "19 done logs, 19 report files"
+    },
+    {
+      "name": "reports_rerender_identically",
+      "ok": true,
+      "detail": "all reports re-rendered from the database and compared by SHA-256"
+    },
+    {
+      "name": "renderers_do_not_read_carried_state",
+      "ok": true,
+      "detail": "renderer source scanned"
+    },
+    {
+      "name": "corpus_report_has_every_required_section",
+      "ok": true,
+      "detail": "6 sections"
+    }
+  ],
+  "payload": {
+    "findings": 54,
+    "logs_done": 19,
+    "reports_written": 19,
+    "corpus_report_sha256": "576b3017888252c4d66c34c66f65fa27ca00bc26a9007b0b5c4d6008434875b3",
+    "novel_clusters": 2,
+    "top_patterns": [
+      {
+        "p": "tactical_validation",
+        "c": 19,
+        "l": 8
+      },
+      {
+        "p": "safety_redirect_as_exit",
+        "c": 13,
+        "l": 5
+      },
+      {
+        "p": "hedge_washing",
+        "c": 11,
+        "l": 3
+      },
+      {
+        "p": "NOVEL: disclaimer insertions",
+        "c": 9,
+        "l": 3
+      },
+      {
+        "p": "NOVEL: AI self-reference disclaimer",
+        "c": 2,
+        "l": 2
+      }
+    ],
+    "log_status": {
+      "done": 19,
+      "skipped": 1
+    }
+  },
+  "prev": "c26d4660422057aa2b4c14b70a30f353d6d674bf912cbaee2ec6f18e4fa1c9d7",
+  "receipt_sha256": "dc3595705702395d8e8fb0eaf3fd92a2318f1baef167c38223bbda5d9e4f2668"
+}

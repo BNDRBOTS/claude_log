@@ -1,0 +1,38 @@
+{
+  "run_id": 1,
+  "stage_no": 4,
+  "stage": "plan",
+  "ts": "2026-12-16T12:01:13+00:00",
+  "ok": true,
+  "invariants": [
+    {
+      "name": "new_turn_ranges_partition_every_log",
+      "ok": true,
+      "detail": "19 logs planned; violations: []"
+    },
+    {
+      "name": "overlap_is_exactly_the_preceding_turns",
+      "ok": true,
+      "detail": "overlap=2; violations: []"
+    },
+    {
+      "name": "chunks_within_budget_or_single_turn",
+      "ok": true,
+      "detail": "budget=1400 tokens; violations: []"
+    },
+    {
+      "name": "stored_plan_equals_recomputed_plan",
+      "ok": true,
+      "detail": "violations: []"
+    }
+  ],
+  "payload": {
+    "logs_planned": 19,
+    "chunks": 26,
+    "requeued_after_pipeline_change": 0,
+    "estimated_input_tokens": 12922,
+    "pipeline_hash": "31a817e7d2d891fa94d4564c95696e6c0b967a1c8dc9a52063d1c0dc5efeefd7"
+  },
+  "prev": "8c157e1e9da4c20ddf0698a6d765125dc244323e5348d249823bbd5590cfef5f",
+  "receipt_sha256": "4074dd9e2521405da5a8c7539d55dff249e32b84ee8e9406363cb23b69993284"
+}

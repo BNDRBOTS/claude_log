@@ -1,0 +1,49 @@
+{
+  "run_id": 1,
+  "stage_no": 7,
+  "stage": "cite",
+  "ts": "2026-12-16T12:01:13+00:00",
+  "ok": true,
+  "invariants": [
+    {
+      "name": "every_finding_status_follows_the_registry_rule",
+      "ok": true,
+      "detail": "54 findings checked, 0 stale; {'EMERGING': 32, 'NOVEL-UNCITED': 22}"
+    },
+    {
+      "name": "findings_reference_only_registry_ids",
+      "ok": true,
+      "detail": "0 findings cite an id outside the registry"
+    },
+    {
+      "name": "no_dead_or_mismatched_source_active",
+      "ok": true,
+      "detail": "online status: {'sharma2023': 'resolved', 'perez2022': 'resolved', 'rottger2024': 'resolved', 'cui2024': 'resolved', 'liu2023': 'resolved'}"
+    }
+  ],
+  "payload": {
+    "statuses_recomputed": 0,
+    "finding_status_counts": {
+      "EMERGING": 32,
+      "NOVEL-UNCITED": 22
+    },
+    "online_check": "checked",
+    "source_status": {
+      "sharma2023": "resolved",
+      "perez2022": "resolved",
+      "rottger2024": "resolved",
+      "cui2024": "resolved",
+      "liu2023": "resolved"
+    },
+    "source_detail": {
+      "sharma2023": "HTTP 200, title match 100",
+      "perez2022": "HTTP 200, title match 100",
+      "rottger2024": "HTTP 200, title match 100",
+      "cui2024": "HTTP 200, title match 100",
+      "liu2023": "HTTP 200, title match 100"
+    },
+    "proposed_titles": 1
+  },
+  "prev": "e19df66efd9cb639fedb63731feb6cbd7d24774d4caf90b6b7dc3bde05a9cde4",
+  "receipt_sha256": "c26d4660422057aa2b4c14b70a30f353d6d674bf912cbaee2ec6f18e4fa1c9d7"
+}

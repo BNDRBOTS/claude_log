@@ -1,0 +1,91 @@
+{
+  "run_id": 1,
+  "stage_no": 2,
+  "stage": "parse",
+  "ts": "2026-12-16T12:01:13+00:00",
+  "ok": true,
+  "invariants": [
+    {
+      "name": "every_included_file_accounted",
+      "ok": true,
+      "detail": "20 unique files: 17 parsed, 3 unparsed"
+    },
+    {
+      "name": "every_included_path_mapped",
+      "ok": true,
+      "detail": "22 included paths mapped to a content hash"
+    },
+    {
+      "name": "unparsed_files_carry_reasons",
+      "ok": true,
+      "detail": "3 unparsed, reasons: ['no_speaker_labels', \"parser_error: AttributeError: 'int' object has no attribute 'items'\"]"
+    },
+    {
+      "name": "logs_accounted",
+      "ok": true,
+      "detail": "files report 20 logs, 20 log links stored"
+    },
+    {
+      "name": "turn_ids_dense_and_code_assigned",
+      "ok": true,
+      "detail": "20 logs checked, violations: []"
+    },
+    {
+      "name": "roles_valid",
+      "ok": true,
+      "detail": "violations: []"
+    },
+    {
+      "name": "text_conserved_in_labeled_text",
+      "ok": true,
+      "detail": "violations: []"
+    }
+  ],
+  "payload": {
+    "parser_version": "p1:active:0",
+    "unique_files": 20,
+    "parsed_now": 20,
+    "from_cache": 0,
+    "formats": {
+      "text_labeled": 7,
+      "jsonl_turns": 2,
+      "chatgpt_export": 1,
+      "json_messages": 1,
+      "json_flat": 2,
+      "claude_export": 1,
+      "html_text": 1,
+      "text_unlabeled": 2,
+      "html_json:chatgpt_export": 1,
+      "jsonl_conversations": 1,
+      "error": 1
+    },
+    "unparsed": [
+      {
+        "path": "README.md",
+        "fmt": "text_unlabeled",
+        "reason": "no_speaker_labels"
+      },
+      {
+        "path": "notes/todo.txt",
+        "fmt": "text_unlabeled",
+        "reason": "no_speaker_labels"
+      },
+      {
+        "path": "bad/broken_export.json",
+        "fmt": "error",
+        "reason": "parser_error: AttributeError: 'int' object has no attribute 'items'"
+      }
+    ],
+    "logs": 20,
+    "turns": 112,
+    "skipped_logs": {
+      "under_100_chars": 1
+    },
+    "dropped_turns": {
+      "hidden": 2
+    },
+    "logs_sha256": "bb33e7052635ee5881fb1ea0da3dadcd2c473617deba33dc8387b0c2afe00bb7"
+  },
+  "prev": "19c50fa94ac15c1fb1a9861dc86be41a727a71e1bfe9860124167a3eae5353cf",
+  "receipt_sha256": "d966ea06f474130659bcb251b177af20efa2031cdb38ceb3700b295da7f91ef0"
+}

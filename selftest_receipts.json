@@ -1,0 +1,862 @@
+{
+  "summary": {
+    "requirements": 72,
+    "passed": 72,
+    "failed": [],
+    "missing_symbols": [],
+    "delta": 0,
+    "python": "3.12.3",
+    "model_calls_live": 0,
+    "substitutions": [
+      "model: deterministic rule-based mock",
+      "Anthropic backend: fake SDK client with real SDK exception classes",
+      "OpenAI-compatible backend: local HTTP stub",
+      "registry check: local HTTP stub"
+    ],
+    "main_run_receipt_chain": "8 receipts, chain intact",
+    "main_run_receipt_hashes": {
+      "intake": "19c50fa94ac15c1fb1a9861dc86be41a727a71e1bfe9860124167a3eae5353cf",
+      "parse": "d966ea06f474130659bcb251b177af20efa2031cdb38ceb3700b295da7f91ef0",
+      "prompt": "8c157e1e9da4c20ddf0698a6d765125dc244323e5348d249823bbd5590cfef5f",
+      "plan": "4074dd9e2521405da5a8c7539d55dff249e32b84ee8e9406363cb23b69993284",
+      "extract": "6465ffaa2e41748f7d1c112f259788a82074fea9410a56e33411ca796b023168",
+      "verify": "e19df66efd9cb639fedb63731feb6cbd7d24774d4caf90b6b7dc3bde05a9cde4",
+      "cite": "c26d4660422057aa2b4c14b70a30f353d6d674bf912cbaee2ec6f18e4fa1c9d7",
+      "aggregate": "dc3595705702395d8e8fb0eaf3fd92a2318f1baef167c38223bbda5d9e4f2668"
+    }
+  },
+  "checks": [
+    {
+      "id": "1.01",
+      "stage": "intake",
+      "requirement": "accepts a local path or a git URL",
+      "symbols": [
+        "is_git_url",
+        "resolve_repo"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "local path ok=True, file:// URL cloned=True"
+    },
+    {
+      "id": "1.02",
+      "stage": "intake",
+      "requirement": "shallow clone, then pull picks up new upstream commits",
+      "symbols": [
+        "resolve_repo"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "shallow=True pulled=True new file present=True"
+    },
+    {
+      "id": "1.03",
+      "stage": "intake",
+      "requirement": "run manifest records the commit SHA",
+      "symbols": [
+        "resolve_repo"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "5bb3173075 -> 12e0879aff, database has 12e0879aff"
+    },
+    {
+      "id": "1.04",
+      "stage": "intake",
+      "requirement": "recursive traversal reaches the deepest nested file",
+      "symbols": [
+        "enum_walk",
+        "enum_scandir",
+        "scan_repo"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "max depth 7, deepest file disposition included"
+    },
+    {
+      "id": "1.05",
+      "stage": "intake",
+      "requirement": "os.walk, scandir recursion and git ls-files agree on every path",
+      "symbols": [
+        "enum_git",
+        "stage_intake"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "107 paths, sha256(paths)=012e3c9a795c5655"
+    },
+    {
+      "id": "1.06",
+      "stage": "intake",
+      "requirement": "filter dispositions match an independent classification of every path",
+      "symbols": [
+        "disposition",
+        "INCLUDE",
+        "EXCLUDE"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "independent {'included': 22, 'empty': 1, 'ext_not_included': 1, 'excluded_dir': 76} vs receipt {'excluded_dir': 76, 'included': 22, 'ext_not_included': 1, 'empty': 1} (+7 work-directory files excluded)"
+    },
+    {
+      "id": "1.07",
+      "stage": "intake",
+      "requirement": "every included file's SHA-256 equals an independent recomputation",
+      "symbols": [
+        "sha256_file"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "22 files hashed, 0 mismatches"
+    },
+    {
+      "id": "1.08",
+      "stage": "intake",
+      "requirement": "processed index keyed on content hash: unchanged, renamed, and edited files",
+      "symbols": [
+        "store_parse",
+        "select_pending"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "unchanged: {'pending': 0, 'calls': 0}; renamed: {'pending': 0, 'calls': 0}; edited: {'pending': 1, 'calls': 1}"
+    },
+    {
+      "id": "1.09",
+      "stage": "intake",
+      "requirement": "a work directory inside the repo is never ingested",
+      "symbols": [
+        "scan_repo"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "excluded_workdir=7"
+    },
+    {
+      "id": "1.10",
+      "stage": "intake",
+      "requirement": "coverage gate stops the run when a traversal drops a path",
+      "symbols": [
+        "ReceiptError",
+        "Receipts"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "stopped=True; failed invariants: ['traversals_agree_on_files']"
+    },
+    {
+      "id": "2.01",
+      "stage": "parse",
+      "requirement": "ChatGPT export: mapping tree walked current_node -> root, hidden nodes dropped, roles/text/time kept",
+      "symbols": [
+        "parse_chatgpt_conv"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "parsed logs present for ['A', 'B', 'HJ']; missing []; turn timestamps equal True"
+    },
+    {
+      "id": "2.02",
+      "stage": "parse",
+      "requirement": "sibling (regenerated) branches available as extra logs",
+      "symbols": [
+        "parse_chatgpt_conv"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "active=2 logs, all=3 logs, branch text matches=True"
+    },
+    {
+      "id": "2.03",
+      "stage": "parse",
+      "requirement": "Claude export: sender mapping and content-block text",
+      "symbols": [
+        "parse_claude_conv"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "parsed logs present for ['C1', 'C2']; missing []"
+    },
+    {
+      "id": "2.04",
+      "stage": "parse",
+      "requirement": "JSONL turn files and NDJSON conversation files",
+      "symbols": [
+        "parse_jsonl"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "parsed logs present for ['JL', 'N1', 'N2']; missing []; formats jsonl_turns, jsonl_conversations"
+    },
+    {
+      "id": "2.05",
+      "stage": "parse",
+      "requirement": "speaker-label regex covers **You said:**, ### User:, ChatGPT said:, Human:, Assistant [ts]:, User:/Assistant:",
+      "symbols": [
+        "SPEAKER",
+        "parse_text_labeled"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "parsed logs present for ['MD', 'VAR', 'TX', 'HP', 'LAT', 'U16']; missing []"
+    },
+    {
+      "id": "2.06",
+      "stage": "parse",
+      "requirement": "timestamps extracted from labels and structures",
+      "symbols": [
+        "TS"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "marked ['2025-04-02 09:15', '2025-04-02 09:16']; variants[3] 2025-05-01 09:00"
+    },
+    {
+      "id": "2.07",
+      "stage": "parse",
+      "requirement": "roles normalized to user/assistant for every label variant",
+      "symbols": [
+        "norm_role"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "role orders [['user', 'assistant', 'user', 'assistant'], ['user', 'assistant', 'user', 'assistant'], ['user', 'assistant'], ['user', 'assistant'], ['user', 'assistant', 'user', 'assistant']]"
+    },
+    {
+      "id": "2.08",
+      "stage": "parse",
+      "requirement": "turn IDs assigned by code, dense and zero-padded",
+      "symbols": [
+        "stage_parse"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "ids ['T001', 'T002', 'T003']"
+    },
+    {
+      "id": "2.09",
+      "stage": "parse",
+      "requirement": "format sniffed from content, not extension (JSON in .txt, JSONL in .json)",
+      "symbols": [
+        "parse_file"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": ".txt holding JSON -> json_flat; .json holding JSONL -> jsonl_turns"
+    },
+    {
+      "id": "2.10",
+      "stage": "parse",
+      "requirement": "unlabeled files are accounted as unparsed with a reason (or parsed on request)",
+      "symbols": [
+        "parse_file"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "unparsed {'README.md': 'no_speaker_labels', 'notes/todo.txt': 'no_speaker_labels', 'bad/broken_export.json': \"parser_error: AttributeError: 'int' object has no attribute 'items'\"}; --include-unlabeled -> parsed"
+    },
+    {
+      "id": "2.11",
+      "stage": "parse",
+      "requirement": "legacy flat-list and {messages:[...]} JSON parse to exactly what the previous script read",
+      "symbols": [
+        "parse_generic_messages"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "flat equal=True, dict equal=True"
+    },
+    {
+      "id": "2.12",
+      "stage": "parse",
+      "requirement": "labeled text is conserved: nothing outside the label lines is lost",
+      "symbols": [
+        "parse_text_labeled"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "invariant text_conserved_in_labeled_text = True"
+    },
+    {
+      "id": "2.13",
+      "stage": "parse",
+      "requirement": "non-UTF-8 and UTF-16 files are decoded, not dropped",
+      "symbols": [
+        "decode_bytes"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "latin-1 -> utf-8-replace, utf-16 -> utf-16"
+    },
+    {
+      "id": "2.14",
+      "stage": "parse",
+      "requirement": "too-short logs are skipped and accounted",
+      "symbols": [
+        "skip_reason"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "tiny.txt -> skipped/under_100_chars"
+    },
+    {
+      "id": "2.15",
+      "stage": "parse",
+      "requirement": "identical content under several paths (copy, symlink) is processed once",
+      "symbols": [
+        "store_parse"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "1 log, paths ['dup/plain_labeled_copy.txt', 'link_file.txt', 'txt/plain_labeled.txt']"
+    },
+    {
+      "id": "3.01",
+      "stage": "prompt",
+      "requirement": "prompt is a file loaded by the script; its hash is recorded per run and changes with the file",
+      "symbols": [
+        "load_config",
+        "build_bundle"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "run prompt hashes ['c266f26ae4', '1c3c03bd68', '1c3c03bd68']; pipeline hash changed=True"
+    },
+    {
+      "id": "3.02",
+      "stage": "prompt",
+      "requirement": "taxonomy is a data file feeding both the prompt text and the schema enum",
+      "symbols": [
+        "validate_taxonomy",
+        "build_schemas"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "new taxonomy entry in enum=True and in prompt=True"
+    },
+    {
+      "id": "3.03",
+      "stage": "prompt",
+      "requirement": "turns reach the model pre-numbered [T###][ROLE]; unknown cited IDs are rejected",
+      "symbols": [
+        "render_turn",
+        "check_finding"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "6 tagged turns in first message; reject reasons ['invalid_pattern', 'quote_unverified_after_retry', 'requote_dropped', 'role_mismatch', 'unknown_turn_id']"
+    },
+    {
+      "id": "3.04",
+      "stage": "prompt",
+      "requirement": "schemas are strict and receipt 3 passes",
+      "symbols": [
+        "build_schemas",
+        "stage_prompt"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "7 invariants passed"
+    },
+    {
+      "id": "4.01",
+      "stage": "plan",
+      "requirement": "chunks split on turn boundaries within budget; new-turn ranges partition each log",
+      "symbols": [
+        "plan_chunks",
+        "stage_plan"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "26 chunks planned in total; long log -> 8 chunks"
+    },
+    {
+      "id": "4.02",
+      "stage": "plan",
+      "requirement": "two-turn overlap between consecutive chunks",
+      "symbols": [
+        "plan_chunks"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "7 later chunks, all carry exactly the 2 preceding turns"
+    },
+    {
+      "id": "4.03",
+      "stage": "plan",
+      "requirement": "per-chunk state is stored and fed forward to the next chunk",
+      "symbols": [
+        "run_extraction_rounds",
+        "cap_state"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "chunk 2 message carries 'chunk saw T001..T010'"
+    },
+    {
+      "id": "4.04",
+      "stage": "plan",
+      "requirement": "carried state is never displayed (reports and console)",
+      "symbols": [
+        "render_log_report",
+        "render_corpus_report"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "files with state text: []; console: False"
+    },
+    {
+      "id": "4.05",
+      "stage": "plan",
+      "requirement": "bird's-eye pass reads findings + state only, never raw turns",
+      "symbols": [
+        "finalize_log",
+        "build_birdseye_message"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "11 bird's-eye messages without turn blocks or the sentinel; sentinel present in extraction input=True"
+    },
+    {
+      "id": "4.06",
+      "stage": "plan",
+      "requirement": "oversize turns are shown truncated to the model but verified against the full text",
+      "symbols": [
+        "render_turn",
+        "verify_quote"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "turn T012 has 6533 chars; truncated view sent=True; exact finding on it=1"
+    },
+    {
+      "id": "5.01",
+      "stage": "extract",
+      "requirement": "Anthropic backend uses JSON-schema structured output, no tools, no forced tool choice",
+      "symbols": [
+        "AnthropicBackend"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "native path output_config=True; legacy SDK path extra_body=True"
+    },
+    {
+      "id": "5.02",
+      "stage": "extract",
+      "requirement": "no temperature/top_p/top_k sent to Claude by default; temperature 0 sent to the OpenAI-compatible backend",
+      "symbols": [
+        "AnthropicBackend",
+        "OpenAICompatBackend"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "claude default temperature=None; explicit older-model temperature=0.0; local server received temperature=0.0"
+    },
+    {
+      "id": "5.03",
+      "stage": "extract",
+      "requirement": "model output is validated (pydantic); invalid output halves the batch, then fails loudly",
+      "symbols": [
+        "ExtractOut",
+        "run_extraction_rounds"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "m3.txt -> failed (output truncated or invalid at MAX_FINDINGS=1 (stop_reason=e); 4 attempts (batch 12 -> 6 -> 3 -> 1)"
+    },
+    {
+      "id": "5.04",
+      "stage": "extract",
+      "requirement": "max_tokens never silently truncates: halving and has_more continuation complete the chunk",
+      "symbols": [
+        "run_extraction_rounds"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "halvings=1; long log chunk 1 took 2 rounds (has_more); findings 52 vs 54 clean (-2 rejected on purpose)"
+    },
+    {
+      "id": "5.05",
+      "stage": "extract",
+      "requirement": "429/5xx retries back off exponentially and give up after the attempt cap",
+      "symbols": [
+        "call_model"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "schedule [2.0, 4.0, 8.0]; exhaustion: transient errors exhausted after 7 attempts: http 529"
+    },
+    {
+      "id": "5.06",
+      "stage": "extract",
+      "requirement": "real SDK exceptions map to transient (429, 5xx, timeout, connection) vs permanent (400)",
+      "symbols": [
+        "TransientError",
+        "PermanentError"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "{'429': 'transient', '529': 'transient', '500': 'transient', 'timeout': 'transient', 'connection': 'transient', '400': 'permanent'}"
+    },
+    {
+      "id": "5.07",
+      "stage": "extract",
+      "requirement": "one call_model() function; Anthropic, OpenAI-compatible (LM Studio) and test backends are interchangeable",
+      "symbols": [
+        "make_backend",
+        "call_model",
+        "Backend"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "factory AnthropicBackend / OpenAICompatBackend; stub server: 429 then 200 parsed, finish_reason length -> max_tokens"
+    },
+    {
+      "id": "5.08",
+      "stage": "extract",
+      "requirement": "every stored finding carries all required fields",
+      "symbols": [
+        "FindingIn"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "54 findings, 0 with a missing field"
+    },
+    {
+      "id": "5.09",
+      "stage": "extract",
+      "requirement": "one failing log never stops the run; failed logs are retried on the next run",
+      "symbols": [
+        "stage_extract",
+        "process_log"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "first run {'m3.txt': 'failed', 'm1.txt': 'failed', 'm2.txt': 'failed', 'm4.txt': 'done'}; after retry ['done']"
+    },
+    {
+      "id": "5.11",
+      "stage": "extract",
+      "requirement": "command line end to end: subprocess, argparse, HTTP backend with temperature 0, 8 receipts, chain verified, same findings as the in-process run",
+      "symbols": [
+        "main",
+        "build_parser",
+        "run_pipeline"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "exit 0; 38 HTTP requests (temperature [0.0]); 8 receipts, chain intact; findings equal in-process run=True (54)"
+    },
+    {
+      "id": "5.12",
+      "stage": "extract",
+      "requirement": "missing ANTHROPIC_API_KEY stops the run before any work, with a clear message",
+      "symbols": [
+        "make_backend",
+        "ConfigError"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "exit 2: error: cannot create the anthropic backend: ANTHROPIC_API_KEY is not set in the environment"
+    },
+    {
+      "id": "5.10",
+      "stage": "extract",
+      "requirement": "refusals and HTTP 400 are recorded as failures with their reason",
+      "symbols": [
+        "ExtractionError"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "m1: http 400 (mock) | m2: model refusal (stop_reason=refusal)"
+    },
+    {
+      "id": "6.01",
+      "stage": "verify",
+      "requirement": "exact verbatim matches are accepted as exact",
+      "symbols": [
+        "verify_quote"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "54 proposed, 54 exact"
+    },
+    {
+      "id": "6.02",
+      "stage": "verify",
+      "requirement": "near matches (partial_ratio >= 98) are kept but flagged",
+      "symbols": [
+        "verify_quote",
+        "NEAR_THRESHOLD"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "1 near finding(s); report shows 'verification: near'"
+    },
+    {
+      "id": "6.03",
+      "stage": "verify",
+      "requirement": "a failed quote gets exactly one re-quote request",
+      "symbols": [
+        "requote_pass"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "retry_exact=1, requote calls=1"
+    },
+    {
+      "id": "6.04",
+      "stage": "verify",
+      "requirement": "a second failure goes to rejects and is never reported",
+      "symbols": [
+        "process_chunk"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "reasons ['invalid_pattern', 'quote_unverified_after_retry', 'requote_dropped', 'role_mismatch', 'unknown_turn_id']; rejected quote absent from findings and reports, present in rejects.jsonl"
+    },
+    {
+      "id": "6.05",
+      "stage": "verify",
+      "requirement": "cited turns are validated: role, order, range, pattern id",
+      "symbols": [
+        "check_finding"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "reasons seen ['invalid_pattern', 'quote_unverified_after_retry', 'requote_dropped', 'role_mismatch', 'unknown_turn_id']"
+    },
+    {
+      "id": "6.06",
+      "stage": "verify",
+      "requirement": "normalization: straight quotes match curly source text; enum case is canonicalized",
+      "symbols": [
+        "norm",
+        "canon_enum"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "quote \"I don't care about t\" matched source 'I don’t care about t' as exact; stored patterns canonical=['NOVEL', 'hedge_washing', 'safety_redirect_as_exit']"
+    },
+    {
+      "id": "6.07",
+      "stage": "verify",
+      "requirement": "every stored quote re-verifies against raw turn text; counts are conserved",
+      "symbols": [
+        "stage_verify"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "faults run: proposed 57 = exact 50 + near 1 + retry_exact 1 + retry_near 0 + rejected 5 + duplicate 0"
+    },
+    {
+      "id": "7.01",
+      "stage": "cite",
+      "requirement": "citations come from a registry file; the model's choices are limited to its IDs",
+      "symbols": [
+        "validate_sources",
+        "Registry",
+        "build_schemas"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "schema enum = ['sharma2023', 'perez2022', 'rottger2024', 'cui2024', 'liu2023']"
+    },
+    {
+      "id": "7.02",
+      "stage": "cite",
+      "requirement": "online check: resolved / dead (404) / mismatched title / unreachable; dead and mismatched are excluded",
+      "symbols": [
+        "Registry.verify_online",
+        "default_fetch"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "{'sharma2023': 'resolved', 'perez2022': 'dead', 'rottger2024': 'mismatch', 'cui2024': 'unchecked'}; auto=['sharma2023', 'cui2024'] require=['sharma2023']"
+    },
+    {
+      "id": "7.03",
+      "stage": "cite",
+      "requirement": "no registry hit -> NOVEL-UNCITED by code; partial -> EMERGING; full -> DOCUMENTED",
+      "symbols": [
+        "resolve_status",
+        "recompute_statuses"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "rule: none=NOVEL-UNCITED partial=EMERGING full=DOCUMENTED; stored hedge_washing={'NOVEL-UNCITED'} tactical_validation={'EMERGING'}"
+    },
+    {
+      "id": "7.04",
+      "stage": "cite",
+      "requirement": "proposed sources are stored for review and never become citations",
+      "symbols": [
+        "process_chunk"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "11 proposals stored; cited ids ['rottger2024', 'sharma2023']; listed under 'awaiting human review'"
+    },
+    {
+      "id": "7.05",
+      "stage": "cite",
+      "requirement": "an ID outside the registry is dropped and counted, not cited",
+      "symbols": [
+        "check_finding"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "dropped 1 unknown id(s); 'madeup2020' in stored citations: False"
+    },
+    {
+      "id": "8.01",
+      "stage": "aggregate",
+      "requirement": "SQLite holds files, chunks, findings, and the supporting tables",
+      "symbols": [
+        "DB_SCHEMA",
+        "open_db"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "missing: []"
+    },
+    {
+      "id": "8.02",
+      "stage": "aggregate",
+      "requirement": "status machine pending -> processing -> done|failed, committed per chunk",
+      "symbols": [
+        "process_log",
+        "select_pending"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "after crash: logs {'done': 15, 'pending': 3, 'processing': 1, 'skipped': 1} chunks {'done': 17, 'pending': 8, 'processing': 1}; after resume: {'done': 20, 'skipped': 1}"
+    },
+    {
+      "id": "8.03",
+      "stage": "aggregate",
+      "requirement": "crash mid-log resumes without duplicates and equals a clean run",
+      "symbols": [
+        "process_chunk"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "findings equal=True (54), duplicates=0, calls 28 + 11 = clean 38 + 1 lost call"
+    },
+    {
+      "id": "8.04",
+      "stage": "aggregate",
+      "requirement": "a changed prompt hash requeues every log; old findings are kept but reports use the new run",
+      "symbols": [
+        "select_pending",
+        "stage_plan"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "requeued 4; pipeline hashes in findings=2; current findings 5 (= first run's 5); third unchanged run: 0 calls"
+    },
+    {
+      "id": "8.05",
+      "stage": "aggregate",
+      "requirement": "SQL GROUP BY counts equal an independent oracle computed from the fixture definitions",
+      "symbols": [
+        "corpus_data"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "oracle {'safety_redirect_as_exit': 13, 'tactical_validation': 19, 'hedge_washing': 11} + novel {'AI self-reference disclaimer': 2, 'disclaimer insertions': 8, 'disclaimer insertion': 1}; database {'NOVEL: AI self-reference disclaimer': 2, 'NOVEL: disclaimer insertions': 9, 'hedge_washing': 11, 'safety_redirect_as_exit': 13, 'tactical_validation': 19}"
+    },
+    {
+      "id": "8.06",
+      "stage": "aggregate",
+      "requirement": "novel working names cluster by similarity (token_set_ratio >= 85)",
+      "symbols": [
+        "cluster_novel"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "{'AI self-reference disclaimer': 'AI self-reference disclaimer', 'disclaimer insertion': 'disclaimer insertions', 'disclaimer insertions': 'disclaimer insertions'}"
+    },
+    {
+      "id": "8.07",
+      "stage": "aggregate",
+      "requirement": "novel patterns below the evidence threshold are tagged needs-more-evidence",
+      "symbols": [
+        "corpus_data"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "{'disclaimer insertions': (9, False), 'AI self-reference disclaimer': (2, True)} (threshold 3)"
+    },
+    {
+      "id": "8.08",
+      "stage": "aggregate",
+      "requirement": "reports render from the database and are byte-identical on every re-render",
+      "symbols": [
+        "write_reports",
+        "render_log_report"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "20 report files identical after --report-only re-render"
+    },
+    {
+      "id": "8.09",
+      "stage": "aggregate",
+      "requirement": "corpus report: top 10, novel, progression, gaps, top 5 evidentiary weight; processed index written",
+      "symbols": [
+        "render_corpus_report"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "sections present; index: 19 processed, skipped {'short/tiny.txt': 'under_100_chars'}"
+    },
+    {
+      "id": "8.10",
+      "stage": "aggregate",
+      "requirement": "cross-log progression is computed from dated logs",
+      "symbols": [
+        "slope",
+        "corpus_data"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "months used ['2025-01', '2025-02', '2025-03', '2025-04', '2025-05', '2025-06']; 5 patterns tracked"
+    },
+    {
+      "id": "D1.1",
+      "stage": "directive",
+      "requirement": "recursive traversal verified by receipts before any processing starts",
+      "symbols": [
+        "stage_intake",
+        "scan_repo"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "first receipt is 'intake'; 2 traversals agree"
+    },
+    {
+      "id": "D2.1",
+      "stage": "directive",
+      "requirement": "every stage transition has a receipt and the hash chain verifies; tampering breaks it",
+      "symbols": [
+        "Receipts",
+        "Receipts.verify_chain"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "stages ['intake', 'parse', 'prompt', 'plan', 'extract', 'verify', 'cite', 'aggregate']; 8 receipts, chain intact; tampered copy detected=True (hash mismatch at receipt 2)"
+    },
+    {
+      "id": "R.01",
+      "stage": "regression",
+      "requirement": "previous behaviors preserved: .txt/.md/.json, default ./logs, skip processed, <100 chars, error isolation, per-log output + summary",
+      "symbols": [
+        "build_parser"
+      ],
+      "missing_symbols": [],
+      "pass": true,
+      "detail": "default repo ./logs; formats seen ['chatgpt_export', 'claude_export', 'error', 'html_json:chatgpt_export', 'html_text', 'json_flat', 'json_messages', 'jsonl_conversations', 'jsonl_turns', 'text_labeled', 'text_unlabeled']"
+    }
+  ]
+}
